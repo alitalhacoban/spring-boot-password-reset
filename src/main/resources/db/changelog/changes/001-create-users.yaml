@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-users
+      author: spring-boot-password-reset
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  generationType: BY DEFAULT
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: users_pkey
+              - column:
+                  name: username
+                  type: varchar(255)
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: password
+                  type: varchar(255)
+
+  # Emails are stored normalized (EmailNormalizer), but the index on lower(email) also guarantees
+  # case-insensitive uniqueness for rows written outside the application.
+  - changeSet:
+      id: 001-users-email-lower-unique
+      author: spring-boot-password-reset
+      changes:
+        - sql:
+            sql: CREATE UNIQUE INDEX users_email_lower_uq ON users (lower(email));
+      rollback:
+        - sql:
+            sql: DROP INDEX users_email_lower_uq;

@@ -1,0 +1,23 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-demo-user
+      author: spring-boot-password-reset
+      context: dev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: testuser
+              - column:
+                  name: email
+                  value: testuser@example.com
+              - column:
+                  name: password
+                  value: $2a$10$18ZOwWjn5sHyLokwdFdXl.JoPhaVS1p3jno7fQWlZYqXNKQF3fTca
+      rollback:
+        - delete:
+            tableName: users
+            where: email = 'testuser@example.com'
