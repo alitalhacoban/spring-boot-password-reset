@@ -24,7 +24,7 @@ There is no frontend; use `curl` or the Postman collection in [`postman/`](postm
 - **Email normalization with `Locale.ROOT`:** the default locale breaks `I` → `i` on Turkish JVMs.
 
 Known limitations: access tokens cannot be revoked before they expire, and the per-IP limit is
-in memory (per instance). Detailed design notes are in [CLAUDE.md](CLAUDE.md).
+in memory (per instance).
 
 ## Setup
 
