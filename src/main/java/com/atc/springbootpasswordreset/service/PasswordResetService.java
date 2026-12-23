@@ -73,7 +73,6 @@ public class PasswordResetService {
 
         if (isRateLimited(user.getId(), now)) return;
 
-        // Before creating a new token, close the user's older tokens that are still valid.
         passwordResetRepository.invalidateActiveTokens(user.getId(), now);
 
         String rawToken = ResetTokenUtil.generateRawToken();
@@ -109,7 +108,6 @@ public class PasswordResetService {
     @Transactional
     public void resetPassword(String rawToken, String newPassword) {
 
-        // @Size on the DTO counts characters, but BCrypt's limit is in bytes.
         if (newPassword.getBytes(StandardCharsets.UTF_8).length > BCRYPT_MAX_BYTES) {
             throw new InvalidPasswordException("Password is too long.");
         }

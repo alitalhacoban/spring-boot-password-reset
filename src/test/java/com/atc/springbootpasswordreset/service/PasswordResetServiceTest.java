@@ -53,7 +53,6 @@ class PasswordResetServiceTest {
 	@Autowired
 	private PasswordResetTokenCleanup passwordResetTokenCleanup;
 
-	// Do not send real emails in tests.
 	@MockitoBean
 	private EmailService emailService;
 

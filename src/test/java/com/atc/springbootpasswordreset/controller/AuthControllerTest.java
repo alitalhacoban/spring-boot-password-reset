@@ -60,7 +60,6 @@ class AuthControllerTest {
 	@Value("${app.jwt.issuer}")
 	private String issuer;
 
-	// Do not send real emails in tests.
 	@MockitoBean
 	private EmailService emailService;
 
